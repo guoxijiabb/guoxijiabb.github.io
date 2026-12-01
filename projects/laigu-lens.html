@@ -8,7 +8,8 @@
   <link rel="stylesheet" href="./ip-project.css" />
   <link rel="stylesheet" href="./yundun.css" />
   <link rel="stylesheet" href="./laigu.css" />
-  <link rel="stylesheet" href="./laigu-lens.css" />
+  <link rel="stylesheet" href="./laigu-lens.css?v=phone-preview" />
+  <script src="./laigu-lens.js" defer></script>
 </head>
 <body>
   <header class="bar"><div class="shell bar-inner"><a class="name" href="/#top">GUO XIJIA / 郭喜嘉</a><a class="back" href="./laigu.html">← 返回来鼓项目集</a></div></header>
@@ -41,19 +42,38 @@
       <p class="caption">五张主图按原顺序、原比例完整展示。点击图片可在新窗口查看原图；画面中的产品说明保留原稿内容。</p>
     </section>
     <section class="content-section" id="lens-details" aria-labelledby="lens-details-title">
-      <div class="section-head"><span>02</span><h2 id="lens-details-title">彩绘款详情页设计</h2></div>
-      <p class="section-copy">由系列主视觉展开，依次呈现图案选择、手机壳搭配、产品结构、使用场景与包装信息。</p>
-      <div class="lens-detail-strip">
-        <a href="/assets/visual/laigu-lens/detail-1.png" target="_blank" rel="noopener noreferrer" aria-label="查看详情图 1 高清原图（新窗口）"><img src="/assets/visual/laigu-lens/detail-1.png" width="3126" height="5135" alt="系列封面：对镜自拍，镜头也有小心思，彩点与蝴蝶结镜头膜的双机展示" loading="lazy" decoding="async" /></a>
-        <a href="/assets/visual/laigu-lens/detail-2.png" target="_blank" rel="noopener noreferrer" aria-label="查看详情图 2 高清原图（新窗口）"><img src="/assets/visual/laigu-lens/detail-2.png" width="3126" height="4853" alt="图案款式：彩点活泼、星星俏皮、蝴蝶结三种款式" loading="lazy" decoding="async" /></a>
-        <a href="/assets/visual/laigu-lens/detail-3.png" target="_blank" rel="noopener noreferrer" aria-label="查看详情图 3 高清原图（新窗口）"><img src="/assets/visual/laigu-lens/detail-3.png" width="3128" height="5303" alt="搭配展示：银色手机星星款镜头膜与粉色手机壳蝴蝶结款搭配" loading="lazy" decoding="async" /></a>
-        <a href="/assets/visual/laigu-lens/detail-4.png" target="_blank" rel="noopener noreferrer" aria-label="查看详情图 4 高清原图（新窗口）"><img src="/assets/visual/laigu-lens/detail-4.png" width="3126" height="5460" alt="一体保护结构：人物手持星星款镜头膜手机，附一体底座与玻璃镜片分解示意" loading="lazy" decoding="async" /></a>
-        <a href="/assets/visual/laigu-lens/detail-5.png" target="_blank" rel="noopener noreferrer" aria-label="查看详情图 5 高清原图（新窗口）"><img src="/assets/visual/laigu-lens/detail-5.png" width="3126" height="5421" alt="透明底座细节：星星图案镜头膜在粉色台面上的产品特写" loading="lazy" decoding="async" /></a>
-        <a href="/assets/visual/laigu-lens/detail-7.png" target="_blank" rel="noopener noreferrer" aria-label="查看详情图 7 高清原图（新窗口）"><img src="/assets/visual/laigu-lens/detail-7.png" width="3126" height="5978" alt="日常防护场景：人物将手机放入蓝色包袋，附日常摩擦相关文案" loading="lazy" decoding="async" /></a>
-        <a href="/assets/visual/laigu-lens/detail-8.png" target="_blank" rel="noopener noreferrer" aria-label="查看详情图 8 高清原图（新窗口）"><img src="/assets/visual/laigu-lens/detail-8.png" width="3126" height="4129" alt="颜色和图案选择：蛋糕、星星、蝴蝶结、恐龙等款式的完整列表" loading="lazy" decoding="async" /></a>
-        <a href="/assets/visual/laigu-lens/detail-9.png" target="_blank" rel="noopener noreferrer" aria-label="查看详情图 9 高清原图（新窗口）"><img src="/assets/visual/laigu-lens/detail-9.png" width="3126" height="3708" alt="产品信息与包装：品牌、结构、材质、底座工艺、玻璃镀层及贴合方式" loading="lazy" decoding="async" /></a>
+      <div class="lens-detail-layout">
+        <div class="lens-detail-copy">
+          <div class="section-head"><span>02</span><h2 id="lens-details-title">彩绘款详情页设计</h2></div>
+          <p class="section-copy">由系列主视觉展开，依次呈现图案选择、手机壳搭配、产品结构、使用场景与包装信息。</p>
+          <p class="lens-preview-hint" id="lens-preview-hint">在手机样机内上下滑动，或用鼠标按住拖动。</p>
+          <details class="lens-originals">
+            <summary>查看高清原图</summary>
+            <ul>
+              <li><a href="/assets/visual/laigu-lens/detail-1.png" target="_blank" rel="noopener noreferrer">系列封面 <span aria-hidden="true">↗</span></a></li>
+              <li><a href="/assets/visual/laigu-lens/detail-2.png" target="_blank" rel="noopener noreferrer">图案款式 <span aria-hidden="true">↗</span></a></li>
+              <li><a href="/assets/visual/laigu-lens/detail-3.png" target="_blank" rel="noopener noreferrer">搭配展示 <span aria-hidden="true">↗</span></a></li>
+              <li><a href="/assets/visual/laigu-lens/detail-4.png" target="_blank" rel="noopener noreferrer">一体保护结构 <span aria-hidden="true">↗</span></a></li>
+              <li><a href="/assets/visual/laigu-lens/detail-5.png" target="_blank" rel="noopener noreferrer">透明底座细节 <span aria-hidden="true">↗</span></a></li>
+              <li><a href="/assets/visual/laigu-lens/detail-7.png" target="_blank" rel="noopener noreferrer">日常防护场景 <span aria-hidden="true">↗</span></a></li>
+              <li><a href="/assets/visual/laigu-lens/detail-8.png" target="_blank" rel="noopener noreferrer">颜色和图案选择 <span aria-hidden="true">↗</span></a></li>
+              <li><a href="/assets/visual/laigu-lens/detail-9.png" target="_blank" rel="noopener noreferrer">产品信息与包装 <span aria-hidden="true">↗</span></a></li>
+            </ul>
+          </details>
+        </div>
+        <div class="lens-phone">
+          <div class="lens-phone__screen" tabindex="0" role="region" aria-label="彩绘款详情页预览" aria-describedby="lens-preview-hint">
+            <img src="/assets/visual/laigu-lens/detail-1-preview.webp" width="1000" height="1643" alt="系列封面：对镜自拍，镜头也有小心思，彩点与蝴蝶结镜头膜的双机展示" loading="lazy" decoding="async" draggable="false" />
+            <img src="/assets/visual/laigu-lens/detail-2-preview.webp" width="1000" height="1552" alt="图案款式：彩点活泼、星星俏皮、蝴蝶结三种款式" loading="lazy" decoding="async" draggable="false" />
+            <img src="/assets/visual/laigu-lens/detail-3-preview.webp" width="1000" height="1695" alt="搭配展示：银色手机星星款镜头膜与粉色手机壳蝴蝶结款搭配" loading="lazy" decoding="async" draggable="false" />
+            <img src="/assets/visual/laigu-lens/detail-4-preview.webp" width="1000" height="1747" alt="一体保护结构：人物手持星星款镜头膜手机，附一体底座与玻璃镜片分解示意" loading="lazy" decoding="async" draggable="false" />
+            <img src="/assets/visual/laigu-lens/detail-5-preview.webp" width="1000" height="1734" alt="透明底座细节：星星图案镜头膜在粉色台面上的产品特写" loading="lazy" decoding="async" draggable="false" />
+            <img src="/assets/visual/laigu-lens/detail-7-preview.webp" width="1000" height="1912" alt="日常防护场景：人物将手机放入蓝色包袋，附日常摩擦相关文案" loading="lazy" decoding="async" draggable="false" />
+            <img src="/assets/visual/laigu-lens/detail-8-preview.webp" width="1000" height="1321" alt="颜色和图案选择：蛋糕、星星、蝴蝶结、恐龙等款式的完整列表" loading="lazy" decoding="async" draggable="false" />
+            <img src="/assets/visual/laigu-lens/detail-9-preview.webp" width="1000" height="1186" alt="产品信息与包装：品牌、结构、材质、底座工艺、玻璃镀层及贴合方式" loading="lazy" decoding="async" draggable="false" />
+          </div>
+        </div>
       </div>
-      <p class="caption">本次提供的 8 张详情图按原编号顺序排列（1—5、7—9），保留完整画面与原比例。点击任意图片可查看高清原图。</p>
     </section>
     <section class="content-section" id="product-link" aria-labelledby="product-link-title">
       <div class="section-head"><span>03</span><h2 id="product-link-title">小红书商品详情</h2></div>
