@@ -1,0 +1,117 @@
+.phone-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(32px, 7vw, 112px);
+  padding: clamp(28px, 5vw, 74px);
+  border-block: 1px solid var(--line);
+  background: #080808;
+}
+
+.phone-preview__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 14px;
+  margin: 0 0 12px;
+}
+
+.phone-preview__heading > span {
+  color: var(--accent);
+  font: 12px monospace;
+}
+
+.phone-preview__heading h2 {
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(26px, 3.4vw, 48px);
+  line-height: 1.25;
+}
+
+.phone-preview__description {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+  max-width: 34em;
+  margin: 0;
+}
+
+.phone-preview__hint {
+  margin: 26px 0 12px;
+  color: var(--accent);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.phone-preview__device {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  justify-self: center;
+  width: min(100%, 320px);
+  width: min(100%, 320px, 43svh);
+  aspect-ratio: 9 / 18.5;
+  padding: 24px 8px 9px;
+  border: 1px solid #656b75;
+  border-radius: 34px;
+  background: #15171b;
+  box-shadow: inset 0 0 0 2px #292c32, 0 18px 46px #0009;
+}
+
+.phone-preview__device::before {
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  width: 36px;
+  height: 6px;
+  transform: translateX(-50%);
+  border: 1px solid #30333b;
+  border-radius: 999px;
+  background: #050506;
+  content: "";
+}
+
+.phone-preview__screen {
+  overflow: hidden auto;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y pinch-zoom;
+  scrollbar-width: thin;
+  scrollbar-color: #737985 #15171b;
+  border-radius: 22px 22px 25px 25px;
+  background: #fff7f9;
+  user-select: none;
+}
+
+.phone-preview__screen:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.phone-preview__screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (any-pointer: fine) {
+  .phone-preview__screen { cursor: grab; }
+  .phone-preview__screen.is-dragging { cursor: grabbing; }
+}
+
+@media (max-width: 680px) {
+  .phone-preview {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 24px;
+    padding-inline: clamp(14px, 4vw, 28px);
+  }
+
+  .phone-preview__hint { margin-top: 16px; }
+}
+
+.phone-preview__original {
+  color: var(--accent);
+  font-size: 13px;
+  line-height: 1.75;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
