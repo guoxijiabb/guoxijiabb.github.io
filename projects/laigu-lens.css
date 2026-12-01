@@ -7,6 +7,46 @@
 .lens-gallery figcaption strong { display: block; margin-bottom: 4px; color: var(--ink); font-size: 17px; font-weight: 500; }
 .lens-gallery .board:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 
+.phone-preview__device.lens-phone {
+  width: min(100%, 360px);
+  width: min(100%, 360px, 45svh);
+  aspect-ratio: 450 / 856;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.phone-preview__device.lens-phone::before {
+  content: none;
+}
+
+.lens-phone .phone-preview__screen {
+  position: absolute;
+  /* The supplied PNG has a transparent screen opening, with an opaque camera cutout. */
+  inset: 4.2% 8% 6.4% 13.1%;
+  padding-top: 8.5%;
+  border-radius: 15% / 7%;
+  background: #fdfafb;
+}
+
+.lens-phone__frame {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  clip-path: polygon(0 0, 100% 0, 100% 98%, 95% 98%, 95% 100%, 0 100%);
+}
+
+.lens-phone:has(.phone-preview__screen:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 15% / 8%;
+}
+
 .lens-originals {
   font-size: 13px;
   line-height: 1.75;
