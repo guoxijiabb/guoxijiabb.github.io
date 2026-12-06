@@ -15,6 +15,7 @@
   document.body.append(dialog);
   const title = dialog.querySelector('h2');
   const gallery = dialog.querySelector('.poster-gallery__pair');
+  const layouts = { 1: 'single', 2: 'pair', 3: 'series' };
   let trigger;
   let backdropStart = false;
   const close = () => dialog.close();
@@ -48,6 +49,18 @@
     ] : isOlakala ? [
       { src: '/assets/posters/olakala-neighbours-cherries-floating.png', width: 1086, height: 1448, alt: 'OLAKALA Neighbour’s Cherries 红色香水瓶居中，完整樱桃与切开的果肉悬浮在四周' },
       { src: '/assets/posters/olakala-neighbours-cherries-still-life.png', width: 1086, height: 1448, alt: 'OLAKALA Neighbour’s Cherries 红色香水瓶与鲜樱桃摆在白色台面上，底部映出倒影' },
+      {
+        src: '/assets/posters/olakala-neighbours-cherries-in-hand.png',
+        preview: '/assets/posters/olakala-neighbours-cherries-in-hand-preview.webp',
+        width: 1122, height: 1402,
+        alt: '米白色衬衫的模特在暖光下手托 OLAKALA Neighbour’s Cherries 红色香水瓶',
+      },
+      {
+        src: '/assets/posters/olakala-neighbours-cherries-red.png',
+        preview: '/assets/posters/olakala-neighbours-cherries-red-preview.webp',
+        width: 1086, height: 1448,
+        alt: 'OLAKALA Neighbour’s Cherries 红色香水瓶和樱桃陈列在深红色反光台面上',
+      },
     ] : [{
       src: card.querySelector('a.poster-card__art').href,
       width: Number(cover.getAttribute('width')),
@@ -61,7 +74,7 @@
     if (!cover || dialog.open) return;
     const posters = postersFor(card, cover);
     title.textContent = card.querySelector('h4').textContent;
-    dialog.dataset.layout = posters.length === 3 ? 'series' : posters.length === 1 ? 'single' : 'pair';
+    dialog.dataset.layout = layouts[posters.length] || 'grid';
     dialog.style.setProperty('--poster-ratio', String(posters[0].width / posters[0].height));
     gallery.replaceChildren(...posters.map(poster => {
       const figure = document.createElement('figure');
