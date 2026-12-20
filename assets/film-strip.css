@@ -49,13 +49,13 @@
 #ai-film-gallery .film-track {
   --card-w: clamp(190px, 19vw, 266px);
   gap: 0;
-  padding-block: 24px 30px;
+  padding-block: 30px 42px;
 }
 
 #ai-film-gallery .film-card {
   display: block;
   box-sizing: border-box;
-  aspect-ratio: 450 / 856;
+  aspect-ratio: 9 / 16;
   margin-inline-end: calc(var(--card-w) * -.32);
   border-radius: 32px;
   background: transparent;
@@ -79,6 +79,7 @@
 #ai-film-gallery .film-card.is-current {
   z-index: 3;
   border-radius: 15% / 8%;
+  overflow: visible;
   transform: scale(1);
   opacity: 1;
   filter: none;
@@ -96,7 +97,8 @@
 #ai-film-gallery .film-card.is-current::after {
   content: "";
   z-index: 1;
-  inset: 0;
+  /* Extend the transparent PNG around the 9:16 screen opening. */
+  inset: -4.7% -10.14% -7.16% -16.6%;
   background: url("/assets/visual/laigu-lens/phone-frame.png") center / 100% 100% no-repeat;
   clip-path: polygon(0 0, 100% 0, 100% 98%, 95% 98%, 95% 100%, 0 100%);
   pointer-events: none;
@@ -113,7 +115,7 @@
 
 #ai-film-gallery .film-card.is-current .film-media {
   position: absolute;
-  inset: 4.2% 8% 6.4% 13.1%;
+  inset: 0;
   width: auto;
   height: auto;
   aspect-ratio: auto;
@@ -135,6 +137,6 @@
 @media (max-width: 700px) {
   #ai-film-gallery .film-track {
     --card-w: min(62vw, 245px);
-    padding-block: 18px 24px;
+    padding-block: 24px 34px;
   }
 }
