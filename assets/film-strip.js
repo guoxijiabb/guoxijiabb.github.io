@@ -281,7 +281,7 @@
       }
     }).observe(track);
 
-    root.querySelector('.film-hint').textContent = '胶卷自动向左轮播 · 可拖动浏览 · 点击居中卡片观看正片';
+    root.querySelector('.film-hint').textContent = '手机样机自动轮播 · 左右滑动选片 · 点击屏幕观看正片';
     label();
     select(count, 'instant');
     resetPreview();
