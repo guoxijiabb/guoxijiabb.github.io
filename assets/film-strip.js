@@ -107,7 +107,11 @@
       const changed = current !== index;
       current = index;
       const card = cards[index];
-      cards.forEach((item, i) => item.classList.toggle('is-current', i === index));
+      cards.forEach((item, i) => {
+        const distance = Math.abs(i - index);
+        item.classList.toggle('is-current', distance === 0);
+        item.dataset.distance = String(Math.min(distance, 3));
+      });
       originals.forEach((item, i) => {
         if (i === logicalIndex(index)) item.setAttribute('aria-current', 'true');
         else item.removeAttribute('aria-current');
