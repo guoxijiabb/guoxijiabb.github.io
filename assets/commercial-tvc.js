@@ -6,6 +6,10 @@
     const player = section.querySelector('video');
     const toggle = section.querySelector('[data-tvc-toggle]');
     const project = section.querySelector('a[data-tvc-project]');
+    const note = document.createElement('span');
+    note.className = 'commercial-tvc__note';
+    note.textContent = buttons[0].dataset.tvcTitle;
+    player.after(note);
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     let rotating = !motion.matches;
     let visible = false;
@@ -27,6 +31,7 @@
         player.poster = button.dataset.tvcPoster;
         player.src = button.dataset.tvcVideo;
         player.setAttribute('aria-label', button.dataset.tvcTitle);
+        note.textContent = button.dataset.tvcTitle;
         project.href = button.dataset.tvcProject;
         project.setAttribute('aria-label', '查看项目详情 · ' + button.dataset.tvcTitle);
       }
