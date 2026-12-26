@@ -6,9 +6,9 @@
 
 .commercial-tvc__layout {
   display: grid;
-  grid-template-columns: minmax(260px, .72fr) minmax(0, 1.8fr);
+  grid-template-columns: minmax(260px, .61fr) minmax(0, 2.15fr);
   grid-template-areas: "title screen" "directory screen";
-  gap: 30px clamp(28px, 5vw, 84px);
+  gap: 30px clamp(28px, 3.8vw, 64px);
   align-items: end;
 }
 
@@ -63,6 +63,8 @@
   grid-area: screen;
   min-width: 0;
   align-self: center;
+  position: relative;
+  container-type: inline-size;
 }
 
 .commercial-tvc__device {
@@ -111,28 +113,44 @@
 }
 
 .commercial-tvc__actions {
+  position: absolute;
+  bottom: 8%;
+  left: 50%;
+  transform: translate(-50%, 50%);
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 8px 22px;
-  margin-top: 16px;
+  gap: 1cqw;
 }
 
 .commercial-tvc__actions > * {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  padding: 0 24px;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--brand-blue-light);
+  height: clamp(20px, 3.6cqw, 38px);
+  min-width: 11cqw;
+  padding: 0 1.3cqw;
+  border: 1px solid #5c554f;
+  border-radius: clamp(3px, .55cqw, 7px);
+  background: linear-gradient(#e3dfd9, #d0cbc4 52%, #b1aba4);
+  box-shadow: inset 0 1px 1px #fff, inset 0 -1px 1px #827c75, 0 2px 3px #30271f66;
+  color: #211f1c;
   font: inherit;
-  font-size: 13px;
+  font-size: clamp(10px, 1.4cqw, 15px);
+  font-weight: 600;
+  white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
+}
+
+.commercial-tvc__actions > *:hover {
+  background: linear-gradient(#f3efe9, #d2ccc5);
+  color: #161410;
+}
+
+.commercial-tvc__actions > *:active {
+  box-shadow: inset 0 2px 4px #433a3080;
+  transform: translateY(1px);
 }
 
 .commercial-tvc :focus-visible {
